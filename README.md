@@ -25,4 +25,4 @@ npm run dev
 npm run build
 ```
 
-Outputs to `dist/`. Deploys automatically to GitHub Pages from `main`.
+Outputs to `dist/`. Pushes to `master` deploy automatically to GitHub Pages via `.github/workflows/deploy.yml`.

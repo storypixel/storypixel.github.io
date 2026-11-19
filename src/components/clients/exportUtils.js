@@ -1,6 +1,5 @@
 // Shared helpers for the DIY Daily export actions.
-// Used by both the in-page injected pill on the detail route and the React
-// pill on the gallery card.
+// Used by the in-page injected pill on the detail route.
 
 export async function writeClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {
