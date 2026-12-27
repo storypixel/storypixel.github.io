@@ -22,7 +22,7 @@ const url = process.env.CALLBOOK_URL || "http://127.0.0.1:8775/callbook/";
     await page.locator("#demo-select").selectOption("counter");
     assert.equal(await page.locator("#demo-call").innerText(), "Counter the retreat");
     assert.equal(await page.locator("#demo-sequence li").count(), 3);
-    assert.match(decodeURIComponent(await page.locator("#edit-demo").getAttribute("href")), /T3-back U4-deep U4@T3%/);
+    assert.match(decodeURIComponent(await page.locator("#edit-demo").getAttribute("href")), /T3-back U4-half U4@T3%/);
     await page.locator("#demo-select").selectOption("cover");
     for (const [width, height] of [[320,740],[390,844],[768,1024],[1440,1000],[1920,900]]) {
       await page.setViewportSize({ width, height });
