@@ -2,7 +2,7 @@
 [Play "Inside — 3 balls"]
 [Badge "3-ball"]
 [Call "Inside 5, 1"]
-[Desc "The three-ball version of Inside: the three ball-holders parley tightly in the middle and fan to the front line. The two middle holders throw at the same number — here the 5th from the left — after all three holders make one pump fake in unison."]
+[Desc "Inside with three balls. 5, 1 means the 5th from the left, one fake. All three ball-holders parley, take the line and fake together. Then the two middle holders throw at the target."]
 [Balls "U:145 T:378"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U145-huddle

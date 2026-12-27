@@ -15,7 +15,7 @@
   const words = { "": "Any", U: "Us", T: "Them", us: "Us", them: "Them", even: "Even", "no-blocking": "No blocking",
     "!": "Hit", "%": "Dodge", "#": "Block", "^": "Catch", move: "Move", fake: "Fake", throw: "Throw", pass: "Pass",
     grab: "Grab", dodge: "Dodge", block: "Block", catch: "Catch", out: "Out", return: "Return",
-    line: "Line", huddle: "Huddle", mid: "Mid", deep: "Deep", back: "Back", allowed: "Allowed",
+    line: "Line", huddle: "Huddle", mid: "Mid", half: "Halfway", deep: "Deep", back: "Back", allowed: "Allowed",
     holding: "Holding", attacking: "Attacking", retreating: "Retreating" };
   function node(tag, text, cls) { const el = document.createElement(tag); if (text != null) el.textContent = text; if (cls) el.className = cls; return el; }
   function image(name) { const el = document.createElement("img"); el.src = "assets/builder-icons/" + name + ".svg"; el.alt = ""; return el; }
@@ -123,7 +123,7 @@
         row.append(inputLabel("Team", a.team, update("team"), { values: ["U", "T"] }), inputLabel("Players", a.actors, update("actors"), { placeholder: "2,4" }),
           inputLabel("Action", a.kind, update("kind", true), { values: ["move", "fake", "throw", "pass", "grab", "dodge", "block", "catch", "out", "return"] }));
         const extra = node("div", null, "action-extra");
-        if (a.kind === "move") extra.append(inputLabel("To", a.destination, update("destination"), { values: ["line", "huddle", "mid", "deep", "back"] }));
+        if (a.kind === "move") extra.append(inputLabel("To", a.destination, update("destination"), { values: ["line", "huddle", "mid", "half", "deep", "back"] }));
         if (["fake", "grab"].includes(a.kind)) extra.append(inputLabel(a.kind === "grab" ? "Balls" : "Times", a.reps, update("reps"), { type: "number", min: "1", max: "6", step: "1" }));
         if (["throw", "pass"].includes(a.kind)) extra.append(inputLabel("Target", a.target, update("target"), { type: "number", min: "1", max: draft.players, step: "1" }));
         if (a.kind === "throw") extra.append(inputLabel("Result", a.outcome, update("outcome"), { values: ["%", "!", "#", "^"] }));

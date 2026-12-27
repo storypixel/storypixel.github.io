@@ -61,7 +61,7 @@
         const actors = integers(a.actors, n);
         const actor = a.team + actors.join("");
         if (a.kind === "move") {
-          if (!["huddle", "line", "mid", "deep", "back"].includes(a.destination)) throw new Error("Unknown destination.");
+          if (!["huddle", "line", "mid", "half", "deep", "back"].includes(a.destination)) throw new Error("Unknown destination.");
           return actor + "-" + a.destination;
         }
         if (a.kind === "fake" || a.kind === "grab") {

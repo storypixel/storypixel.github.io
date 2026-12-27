@@ -1,7 +1,7 @@
 [Play "Crash"]
 [Badge "majority press"]
 [Call "Crash"]
-[Desc "An offensive press for when we have the player majority. On the call, every ball holder charges the line together and all throw at ONE called target — a synchronized barrage from different angles is nearly impossible to dodge or catch. We initiate; nothing about this play waits on the other team."]
+[Desc "For when we have more players than they do. Every ball-holder charges the line together and all throw at ONE called target. Balls arriving together from different angles are nearly impossible to dodge or catch. We start it; we don't wait on the other team."]
 [Balls "U:357"]
 
 1. {Crash — every holder charges the line together} :1  U357-line

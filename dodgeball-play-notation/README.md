@@ -158,8 +158,8 @@ node tests/parse.test.js     # parity + headless smoke tests
 ## Notation, in one screen
 
 - **Court**: each player owns a **lane** across the full playable width;
-  destinations are `huddle` or named depths — `line` / `mid` / `deep` /
-  `back` — from each team's own point of view.
+  destinations are `huddle` or named depths — `line` / `mid` / `half` /
+  `deep` / `back` — from each team's own point of view.
   Escapes: a bare number is an exact depth in your lane (`U5-68`); `(x,y)` is
   a fixed point.
 - **Pieces**: `U1`…`Un` (us), `T1`…`Tn` (them). Run digits together to fan an

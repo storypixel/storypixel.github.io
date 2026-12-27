@@ -10,32 +10,38 @@ embeddable inline "insets" inside any page.
 
 ## Run it
 
-It's static — no build step, no dependencies.
+The gallery is static. Serve this checkout and the sibling
+`dodgeball-play-notation` checkout from their common parent so the gallery
+can load `/dodgeball-play-notation/examples/*.dbn`. From this checkout:
 
 ```bash
-python3 -m http.server 8777
-# open http://localhost:8777/
+python3 -m http.server 8777 --bind 127.0.0.1 --directory ..
+# open http://localhost:8777/dodgeball-play-animator/
 ```
 
-`index.html` is the standalone app (play gallery + big player).
+Run the notation tests with `node test-dbn.js`.
 
 ## Files
 
 | File | What |
 |------|------|
 | `play-animator.js` | The engine. `DodgeballPlay.mount(el, play, opts)` + auto-mounts any `<div data-db-play="id">`. Vanilla JS, injects its own CSS. SVG court, requestAnimationFrame tweening, throw arcs. |
-| `plays.js` | The plays — **data only** (`window.DB_PLAYS`). Add a play here and it shows up everywhere; no engine changes. |
-| `index.html` | Standalone gallery app. |
+| `dbn.js` | DBN notation compiler + auto-mount. `DBN.parse(text)` -> play object; auto-mounts any `<div data-db-play-dbn>`. See `NOTATION.md`. |
+| `plays.js` | Hand-written plays as JavaScript data (`window.DB_PLAYS`), used by the `data-db-play` embed path and as the `test-dbn.js` fixture. The gallery renders `.dbn` files instead. |
+| `index.html` | Standalone gallery app (fetches the canonical `.dbn` files). |
+| `NOTATION.md` | The DBN spec. |
+| `generate.html` + `server.js` + `gen-play.js` | Local authoring tool: plain-English description -> DBN (validated against `dbn.js`) -> copy-paste embed. Generation needs `GEMINI_API_KEY`. |
+| `test-dbn.js` | `node test-dbn.js` — compiler tests. |
 
 ## Embed an inset
 
 ```html
-<div data-db-play="kill-left" data-loop></div>
+<div data-db-play="kill-left"></div>
 <script src="play-animator.js"></script>
 <script src="plays.js"></script>
 ```
 
-Attributes: `data-autoplay`, `data-loop`, `data-speed="1.5"`.
+Use `data-autoplay` to play once and `data-speed="1.5"` to set the playback rate. For continuous playback, call `loop()` on the controller returned by `DodgeballPlay.mount()`.
 
 ## Authoring a play
 
@@ -67,8 +73,8 @@ wiggle). Each accepts an optional `curve` for the throw arc.
 ## Source
 
 Plays mirror the team playbook (`/dodging-playbook` on iamnotsam.com), which
-auto-syncs from the shared Google Doc. New/edited calls in the doc become new
-entries in `plays.js`.
+auto-syncs from the shared Google Doc. The gallery reads the corresponding
+notation files in `dodgeball-play-notation/examples/`.
 
 Served on the site at `iamnotsam.com/dodgeball-plays/` (this repo is embedded
 there as a git submodule).

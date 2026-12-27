@@ -13,7 +13,7 @@
  * v0.2 — write plays like chess, not like JSON:
  *   - the default setup is implied (both teams on their back lines in lanes);
  *     a play states only the diff: [Balls "U:45 T:2468"], [Setup "rush"]
- *   - destinations are lane-relative: named depths (line/mid/deep/back) or a
+ *   - destinations are lane-relative: named depths (line/mid/half/deep/back) or a
  *     bare y-number keep the player in their own lane; (x,y) stays as the
  *     fine-control escape, file+rank squares still parse (legacy)
  *   - group actions: T2468-line fans one action across players 2,4,6,8
@@ -43,9 +43,10 @@
     return N > 1 ? 2 + (n - 1) * (96 / (N - 1)) : 50;
   }
   // Named depths, symmetric about the center line, from each team's own view:
-  // back = own back line, deep = fallen back, mid = throwing range, line = at
-  // the center line.
-  const DEPTH = { back: 45, deep: 25, mid: 15, line: 8 }; // distance from center
+  // back = own back line, deep = fallen back, half = stepped up halfway, mid =
+  // throwing range, line = at the center line. deep and half are the same spot
+  // reached from opposite directions; the word says which one is meant.
+  const DEPTH = { back: 45, deep: 25, half: 25, mid: 15, line: 8 }; // distance from center
   // line=8 leaves a standard small margin: the player circle (and a fully
   // cocked pump-fake ball) stays visibly behind the center line, never on it.
   function depthY(team, name) {
@@ -398,7 +399,7 @@
   // Group formation layout: when several players move together their
   // destination x comes from the GROUP, not their old lanes.
   //  - huddle: shoulder-to-shoulder rank centered on midcourt
-  //  - named depth (line/mid/deep/back): one standard lane-unit apart,
+  //  - named depth (line/mid/half/deep/back): one standard lane-unit apart,
   //    centered on the group's own lane mean — nobody keeps their starting
   //    column. Left-to-right order is preserved so paths never cross.
   function groupFormationX(actors, dest, ctx) {
@@ -423,7 +424,7 @@
         spacing = ps.length > 1 ? 50 / (ps.length - 1) : 0;
         center = 50;
       } else {
-        // defensive postures (mid/deep/back) spread WIDE — clearly wider than
+        // defensive postures (mid/half/deep/back) spread WIDE — clearly wider than
         // the attack, so spread-out holders minimize what a counter throw can
         // hit — but not pinned to the sidelines.
         spacing = ps.length > 1 ? 80 / (ps.length - 1) : 0;
@@ -944,7 +945,9 @@
               ? "to the line"
               : d === "back"
                 ? "fall back"
-                : "to " + d,
+                : d === "half"
+                  ? "to halfway"
+                  : "to " + d,
         );
       });
       if (named.length < acc.moves.length) summaryParts.push("move");

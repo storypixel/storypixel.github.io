@@ -2,7 +2,7 @@
 [Play "Inside"]
 [Badge "4-ball"]
 [Call "Inside 5, 1"]
-[Desc "Four-ball call. The four ball-holders parley tightly in the middle and fan to the front line. The two middle holders throw at the same number — here the 5th from the left — after all four holders make one pump fake in unison to pull the block."]
+[Desc "Four balls. The call gives the target, then the pump fakes: 5, 1 means the 5th from the left, one fake. All four ball-holders parley and take the line. They fake together to pull the block, then the two middle holders throw at the target."]
 [Balls "U:1458 T:37"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U1458-huddle

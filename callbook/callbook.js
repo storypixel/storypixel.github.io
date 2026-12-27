@@ -6,7 +6,7 @@
       facts: [["4+", "Live players"], ["4", "Balls held"], ["2 + 2", "Throw + cover"]],
     },
     counter: {
-      source: '[Play "Counter the retreat"]\n[Players "8"]\n[RequiresPlayers "U:1+ T:1+"]\n[RequiresBalls "U:1+"]\n[OpponentState "attacking"]\n[Balls "U:4 T:37"]\n\n1. {Their three comes forward} :1 T3-line\n2. {Their three throws; our four dodges} :1 T3@U4%\n3. {Our four counters the retreat} :1 T3-back U4-deep U4@T3%\n',
+      source: '[Play "Counter the retreat"]\n[Players "8"]\n[RequiresPlayers "U:1+ T:1+"]\n[RequiresBalls "U:1+"]\n[OpponentState "attacking"]\n[Balls "U:4 T:37"]\n\n1. {Their three comes forward} :1 T3-line\n2. {Their three throws; our four dodges} :1 T3@U4%\n3. {Our four counters the retreat} :1 T3-back U4-half U4@T3%\n',
       facts: [["1+", "Live players"], ["1+", "Balls held"], ["Attack", "Trigger"]],
     },
   };

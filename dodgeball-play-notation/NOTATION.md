@@ -45,23 +45,28 @@ the middle.
   from the left on our side. Lanes use the full playable width, with the first
   and last players close to their respective sidelines. They are parametric to
   team size (default 8 a side; set `[Players "10"]` for 10s).
-- **Depths.** Four named depths, symmetric for both teams, each measured from
+- **Depths.** Five named depths, symmetric for both teams, each measured from
   that team's own point of view:
 
   | word | meaning | distance from center line |
   |------|---------|--------------------------|
   | `line` | up at the center line with a standard small margin -- the player circle (and a fully cocked pump-fake ball) always stays visibly behind the line | 8 |
   | `mid`  | throwing range, stepped up | 15 |
+  | `half` | stepped up about halfway, to press or counter | 25 |
   | `deep` | fallen back after an attack | 25 |
   | `back` | own back line (the default start) | 45 |
 
-- **Huddle.** `huddle` is a single shoulder-to-shoulder rank in the horizontal
+  `half` and `deep` are the same spot reached from opposite directions. Write
+  `half` when players step up to it and `deep` when they fall back to it.
+
+- **Huddle.** `huddle` is how you write the **parley**, where the ball-holders
+  gather to hear the call. It is a single shoulder-to-shoulder rank in the horizontal
   middle of a team's side, just forward of its own back line: the movers stand
   touching (one player diameter apart, a hair of daylight), in left-to-right
   order, centered on midcourt. A set offense gathers only its ball-holders
   there (`U1458-huddle`). Players without balls stay back. Defensive calls and
   the opening rush skip the parley. A LONE huddle
-  mover (`U4-huddle`) simply takes the parley spot at midcourt -- the "player
+  mover (`U4-huddle`) takes the parley spot at midcourt -- the "player
   in the middle" position -- and its beat caption reads `to the middle`.
 
 - **Group formations.** When several players move together to a named depth
@@ -71,13 +76,13 @@ the middle.
   - `line` (the attacking formation): MEDIUM spread, across the middle half of
     the width (25..75) -- different angles on the target, but close enough
     that teammates can protect the thrower after the release.
-  - `mid` / `deep` / `back` (defensive postures): WIDE spread (10..90) --
+  - `mid` / `half` / `deep` / `back` (defensive postures): WIDE spread (10..90) --
     clearly wider than the attack so a counter throw can threaten only one
     holder, but not pinned to the sidelines.
   - `huddle`: shoulder-to-shoulder (see above).
   A lone mover (`U3-line`) goes straight down its own lane.
-  **Retreats fall straight back:** a move to a DEEPER named depth keeps each
-  player's current x -- you back-pedal from where you stood, you don't re-fan.
+  **Players fall straight back:** a move to a DEEPER named depth keeps each
+  player's current x -- you fall back from where you stood, you don't re-fan.
   Formations apply when a group advances (or gathers to the parley). Need
   bespoke spacing? Use the escapes below -- every formation the engine can
   draw is writable by hand.
@@ -88,7 +93,8 @@ the middle.
 
 ## 2. Pieces
 
-- **US players** `U1`...`Un` left to right; **THEM players** `T1`...`Tn`.
+- **US players** `U1`...`Un` left to right; **THEM players** `T1`...`Tn`, also
+  numbered from OUR left, so `T1` stands opposite `U1`.
 - **Groups**: run player digits together to fan one action across them --
   `T2468-line`, `U45?`, `U78-line`. (A number that names a real roster player,
   like `T10` in a 10-a-side play, is always that single player.)
@@ -117,7 +123,7 @@ One token per action; the verb is a single symbol.
 | run + grab | `U8-line*2` | move there and grab in one beat |
 | pass | `U8>U5` | toss to a teammate |
 | throw | `U1@T3` | throw at T3 (outcome suffix below) |
-| fake | `U3?` | pump-fake, no release |
+| fake | `U3?` / `U3?2` | pump-fake once / twice in the beat, no release (any count works) |
 | block | `T3#` | deflect an incoming throw with a held ball |
 | catch | `T3^` | catch an incoming throw |
 | dodge | `T3%` | evade an incoming throw |
@@ -129,6 +135,9 @@ passer per token). `U9*bU(88,50)` still grabs one specific ball when nearest
 isn't what you mean.
 
 ### Throw outcomes (suffix on the throw)
+
+A throw with no suffix counts as a hit. Write the `!` anyway so the reader knows
+you meant it.
 
 | suffix | token | result |
 |--------|-------|--------|
@@ -160,7 +169,8 @@ strictly from its actions -- `to the line`, `1 pump fake`, `throw at 5` --
 joined with a centered-dot separator (Unicode U+00B7) when a beat mixes kinds.
 For example, `to the line [dot] grab` represents the displayed mixed summary.
 Named-formation moves use the formation word (`huddle` maps to
-`parley: call play and choose target`, `back` maps to `fall back`); moves to exact
+`parley: call play and choose target`, `half` maps to `to halfway`, `back` maps
+to `fall back`); moves to exact
 depths or `(x,y)` points summarize as `move`. The widget shows these as
 numbered STATES in a plain text strip above the court: `1. starting position`
 before anything runs, then `2. parley: call play and choose target`,
@@ -172,7 +182,7 @@ directly.
 
 Note the rush is written as LONE movers (`U7-line U8-line`), not a group
 (`U78-line`): rushers are fetching balls down their own lanes, not forming an
-attack, so the group spread must not apply. After the grab they regress
+attack, so the group spread must not apply. After the grab they fall back
 straight home (`U78-deep`, then `U78-back`).
 
 ```
@@ -182,8 +192,8 @@ straight home (`U78-deep`, then `U78-back`).
 [Setup "rush"]
 
 1. {Rush -- the two on the right grab our three (2 + 1)} :1.3  U7-line U8-line U8*2 U7* T1-line T2-line T1*2 T2*
-2. {Pitch back -- rushers regress as the attacker steps up} :0.9  U8>U5 U78-deep U5-68 T12-deep
-3. {Free look -- hit a regressing rusher} :1  U5@T2! U78-back T12-back
+2. {Pitch back -- rushers fall back as the attacker steps up} :0.9  U8>U5 U78-deep U5-68 T12-deep
+3. {Free look -- hit a rusher falling back} :1  U5@T2! U78-back T12-back
 ```
 
 ## 7. Tags
@@ -192,6 +202,14 @@ straight home (`U78-deep`, then `U78-back`).
 (slugified) unless you set it. `[Call "Home"]` needs no escaped quotes -- a
 call is something you shout, so the renderer adds them. `[Badge]`, `[Desc]`,
 `[Players]`, `[Balls]`, `[Setup]` as above.
+
+**Numbers in a call.** In a call like `Kill left 2, 2`, the first number is the
+target (their player, counted from our left) and the second is how many pump
+fakes come before the throw. So `Inside 5, 1` means throw at their 5 after one
+fake, which the beats write as `U1458?` then `U4@T5! U5@T5!`. A named defensive
+call (`Home, Dana`) names our thrower instead, because numbers count their line.
+The call is only text: the parser does not check it against the beats, so make
+them agree.
 
 ### Play conditions
 
@@ -215,8 +233,8 @@ It does not require all eight to remain alive, or renumber the survivors.
 
 1. {Loaded players take the line} :1 U2346-line
 2. {Two throw; two hold as cover} :1 U2@T5% U4@T5% U36?
-3. {Throwers retreat under cover} :1 U24-back U36?
-4. {Cover players retreat} :1 U36-back
+3. {Throwers fall back under cover} :1 U24-back U36?
+4. {Cover players fall back with their balls} :1 U36-back
 ```
 
 This is an authored training adaptation, not an official named play or a
@@ -258,7 +276,7 @@ with a DBN parse error. Older unrelated metadata behavior is unchanged.
 
 Opponent states describe the opponent or group the play targets: `holding`
 means retaining a ball without starting an attack; `attacking` means advancing
-or throwing; `retreating` means withdrawing after an attack (regressing).
+or throwing; `retreating` means falling back after an attack.
 The caller supplies this observation. These are entry conditions, not claims
 that every opponent must stay in that state throughout the animation.
 
@@ -336,9 +354,14 @@ beat      := INT "." [ label ] [ ":" NUMBER ] { action }
 label     := "{" TEXT "}"
 action    := actors ( run | grab | pass | throw | fake | block | catch | dodge | out )
            | "+" player
+fake      := "?" [ COUNT ]
+block     := "#"
+catch     := "^"
+dodge     := "%"
+out       := "X"
 actors    := ("U"|"T") DIGITS          (digits fan to a group when not a roster number)
 run       := "-" dest [ "*" [COUNT] ]
-dest      := "huddle" | "line" | "mid" | "deep" | "back" | NUMBER | "(" NUMBER "," NUMBER ")" | FILE RANK
+dest      := "huddle" | "line" | "mid" | "half" | "deep" | "back" | NUMBER | "(" NUMBER "," NUMBER ")" | FILE RANK
 grab      := "*" [ COUNT | ball ]
 pass      := ">" player
 throw     := "@" player [ outcome ] [ "~" SIGNED_INT ]

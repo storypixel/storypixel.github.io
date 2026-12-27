@@ -7,7 +7,7 @@
     "name": "Away",
     "badge": "3-ball defense",
     "call": "\"Away, Maya\"",
-    "desc": "We're holding three balls on defense. The call names our counter-thrower by name — Away, Maya — because the number system counts THEIR line, not ours (here Maya is our 6). She picks her own target, typically whoever just threw. Only their loaded attackers come to the line; as they regress after the throw, our three holders press up about halfway and Maya answers on the run — from the wing, cross-court. If the mirror-opposite player answered instead, that would just be Mirror.",
+    "desc": "We hold three balls. The call names our thrower, here Maya (our 6), because numbers count THEIR line, not ours. Only their loaded attackers take the line. When they throw and fall back, our three holders press up about halfway and Maya throws cross-court from the wing. She picks her own target, usually whoever just threw. In Mirror, position picks our thrower; in Away, the call does.",
     "setup": {
       "us": [
         {
@@ -176,8 +176,8 @@
         ]
       },
       {
-        "label": "We press up halfway as their attackers regress — the called wing counters",
-        "summary": "to deep · throw at 4",
+        "label": "We press up halfway as their attackers fall back — the called wing counters",
+        "summary": "to halfway · to deep · throw at 4",
         "dur": 1.2,
         "moves": [
           {
@@ -249,7 +249,7 @@
     "name": "Crash",
     "badge": "majority press",
     "call": "\"Crash\"",
-    "desc": "An offensive press for when we have the player majority. On the call, every ball holder charges the line together and all throw at ONE called target — a synchronized barrage from different angles is nearly impossible to dodge or catch. We initiate; nothing about this play waits on the other team.",
+    "desc": "For when we have more players than they do. Every ball-holder charges the line together and all throw at ONE called target. Balls arriving together from different angles are nearly impossible to dodge or catch. We start it; we don't wait on the other team.",
     "setup": {
       "us": [
         {
@@ -431,7 +431,7 @@
     "name": "Green Light",
     "badge": "designated thrower",
     "call": "\"Green Light, Jordan\"",
-    "desc": "Everyone on offense holding a ball parlays and takes the line together, but only the green-lit player throws. The call names the thrower; everyone else advances as cover and holds their ball. In this example our ball-holders are 2, 4 and 6, and Jordan (our 4) is green-lit.",
+    "desc": "Every ball-holder parleys and takes the line together, but only the player named in the call throws. The rest hold their balls as cover. Here 2, 4 and 6 hold, and Jordan (our 4) has the green light.",
     "setup": {
       "us": [
         {
@@ -537,7 +537,7 @@
     },
     "steps": [
       {
-        "label": "Ball-holders parlay",
+        "label": "Ball-holders parley",
         "summary": "parley: call play and choose target",
         "dur": 0.8,
         "moves": [
@@ -622,7 +622,7 @@
     "name": "Home",
     "badge": "3-ball defense",
     "call": "\"Home, Dana\"",
-    "desc": "We're holding three balls on defense. The call names our thrower by name — Home, Dana — because the number system counts THEIR line, not ours (here Dana is our 5). She picks her own target: as their attack comes to the line she reads the throw and pre-counters, releasing first from her own position to hit the thrower before their ball lands.",
+    "desc": "We hold three balls. The call names our thrower, here Dana (our 5), because numbers count THEIR line, not ours. As their attack takes the line, Dana reads the throw and pre-counters from where she stands, hitting the thrower before their ball lands. She picks her own target.",
     "setup": {
       "us": [
         {
@@ -807,7 +807,7 @@
     "name": "Inside",
     "badge": "4-ball",
     "call": "\"Inside 5, 1\"",
-    "desc": "Four-ball call. The four ball-holders parley tightly in the middle and fan to the front line. The two middle holders throw at the same number — here the 5th from the left — after all four holders make one pump fake in unison to pull the block.",
+    "desc": "Four balls. The call gives the target, then the pump fakes: 5, 1 means the 5th from the left, one fake. All four ball-holders parley and take the line. They fake together to pull the block, then the two middle holders throw at the target.",
     "setup": {
       "us": [
         {
@@ -1053,7 +1053,7 @@
     "name": "Inside — 3 balls",
     "badge": "3-ball",
     "call": "\"Inside 5, 1\"",
-    "desc": "The three-ball version of Inside: the three ball-holders parley tightly in the middle and fan to the front line. The two middle holders throw at the same number — here the 5th from the left — after all three holders make one pump fake in unison.",
+    "desc": "Inside with three balls. 5, 1 means the 5th from the left, one fake. All three ball-holders parley, take the line and fake together. Then the two middle holders throw at the target.",
     "setup": {
       "us": [
         {
@@ -1278,7 +1278,7 @@
     "name": "Kill Left",
     "badge": "left kill",
     "call": "\"Kill left 2, 2\"",
-    "desc": "The four ball-holders parley tightly in the middle, fan to the front line, then make two pump fakes in unison. The two left-side holders fire at the specified target — here their 2.",
+    "desc": "The call gives the target, then the pump fakes: 2, 2 means the 2nd from the left, two fakes. All four ball-holders parley and take the line. They fake twice together to freeze the defense, then the two left holders throw at the target.",
     "setup": {
       "us": [
         {
@@ -1524,7 +1524,7 @@
     "name": "Kill Left — 3 balls",
     "badge": "left kill",
     "call": "\"Kill left 2, 2\"",
-    "desc": "Kill Left with three balls: the three ball-holders parley tightly in the middle and fan to the front line, then make two pump fakes before the two leftmost fire at their 2.",
+    "desc": "Kill Left with three balls. 2, 2 means the 2nd from the left, two fakes. All three ball-holders parley, take the line and fake twice together. Then the two leftmost throw at the target.",
     "setup": {
       "us": [
         {
@@ -1749,7 +1749,7 @@
     "name": "Kill Right",
     "badge": "right kill",
     "call": "\"Kill right 7, 2\"",
-    "desc": "The mirror of Kill Left: the four ball-holders parley tightly in the middle, fan to the front line, then make two pump fakes in unison. The two right-side holders fire at the specified target — here their 7.",
+    "desc": "Kill Left from the other side. 7, 2 means the 7th from the left, two fakes. All four ball-holders parley and take the line. They fake twice together to freeze the defense, then the two right holders throw at the target.",
     "setup": {
       "us": [
         {
@@ -1995,7 +1995,7 @@
     "name": "Kill Right — 3 balls",
     "badge": "right kill",
     "call": "\"Kill right 7, 2\"",
-    "desc": "Kill Right with three balls: the three ball-holders parley tightly in the middle and fan to the front line, then make two pump fakes before the two rightmost fire at their 7.",
+    "desc": "Kill Right with three balls. 7, 2 means the 7th from the left, two fakes. All three ball-holders parley, take the line and fake twice together. Then the two rightmost throw at the target.",
     "setup": {
       "us": [
         {
@@ -2440,7 +2440,7 @@
     "name": "Mirror",
     "badge": "3-ball defense",
     "call": "\"Mirror\"",
-    "desc": "Our three ball-holders are spread across left, middle, and right on defense. Mirror is called against a one-ball attack: the first thrower triggers one matching defender, not the nearest player. The roles stay matched: left answers left, middle answers middle, and right answers right. Only their loaded attackers come forward; teammates without balls stay back. As our holders step to the line, their attackers fall back and only the matching holder fires. A multi-ball volley is a reset, not three mirror throws. Unlike Home and Away, no thrower is called — position decides.",
+    "desc": "We hold three balls: left, middle and right. They throw one ball. As they fall back, our three holders step up about halfway, and whoever matches the thrower's spot throws back: left answers left, middle answers middle, right answers right. Everyone else holds. If they throw several at once, reset. No one is named in the call; position decides.",
     "setup": {
       "us": [
         {
@@ -2610,7 +2610,7 @@
       },
       {
         "label": "Their attackers fall back — we step up about halfway, middle answers middle",
-        "summary": "to deep · throw at 4",
+        "summary": "to deep · to halfway · throw at 4",
         "dur": 1.1,
         "moves": [
           {
@@ -2682,7 +2682,7 @@
     "name": "Outsides",
     "badge": "4-ball",
     "call": "\"Outsides 4, 1\"",
-    "desc": "Four-ball call. The four ball-holders parley tightly in the middle and fan to the front line. Both corners then throw at the same number from opposite angles after all four holders make one pump fake in unison to pull the block.",
+    "desc": "Four balls. The call gives the target, then the pump fakes: 4, 1 means the 4th from the left, one fake. All four ball-holders parley and take the line. They fake together to pull the block, then both corners throw at the target from opposite angles.",
     "setup": {
       "us": [
         {
@@ -2928,7 +2928,7 @@
     "name": "Outsides — 3 balls",
     "badge": "3-ball",
     "call": "\"Outsides 4, 1\"",
-    "desc": "The three-ball version of Outsides: the three ball-holders parley tightly in the middle and fan to the front line. Both corners throw at the same number from opposite angles after all three holders make one pump fake in unison.",
+    "desc": "Outsides with three balls. 4, 1 means the 4th from the left, one fake. All three ball-holders parley, take the line and fake together. Then both corners throw at the target from opposite angles.",
     "setup": {
       "us": [
         {
@@ -3153,7 +3153,7 @@
     "name": "Pitch Back",
     "badge": "opening rush",
     "call": "\"Pitch back\"",
-    "desc": "Opening rush. The two right players grab our three center-line balls (one grabs two, one grabs one), then pitch one back to an attacker who steps up to mid-court and picks off a backpedaling rusher.",
+    "desc": "Opening rush. Our two players on the right grab our three center-line balls (one grabs two, one grabs one). As they fall back, one pitches a ball to an attacker, who steps up and hits one of their rushers on the way back.",
     "setup": {
       "us": [
         {
@@ -3367,7 +3367,7 @@
         ]
       },
       {
-        "label": "Pitch back — rushers regress as the attacker steps up",
+        "label": "Pitch back — rushers fall back as the attacker steps up",
         "summary": "to deep · move · pass",
         "dur": 0.9,
         "moves": [
@@ -3426,7 +3426,7 @@
         ]
       },
       {
-        "label": "Free look — hit a regressing rusher",
+        "label": "Free look — hit a rusher falling back",
         "summary": "fall back · throw at 2",
         "dur": 1,
         "moves": [

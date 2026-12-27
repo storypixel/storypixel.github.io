@@ -1,7 +1,7 @@
 [Play "Outsides"]
 [Badge "4-ball"]
 [Call "Outsides 4, 1"]
-[Desc "Four-ball call. The four ball-holders parley tightly in the middle and fan to the front line. Both corners then throw at the same number from opposite angles after all four holders make one pump fake in unison to pull the block."]
+[Desc "Four balls. The call gives the target, then the pump fakes: 4, 1 means the 4th from the left, one fake. All four ball-holders parley and take the line. They fake together to pull the block, then both corners throw at the target from opposite angles."]
 [Balls "U:1458 T:37"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U1458-huddle

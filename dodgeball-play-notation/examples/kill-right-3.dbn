@@ -2,7 +2,7 @@
 [Play "Kill Right — 3 balls"]
 [Badge "right kill"]
 [Call "Kill right 7, 2"]
-[Desc "Kill Right with three balls: the three ball-holders parley tightly in the middle and fan to the front line, then make two pump fakes before the two rightmost fire at their 7."]
+[Desc "Kill Right with three balls. 7, 2 means the 7th from the left, two fakes. All three ball-holders parley, take the line and fake twice together. Then the two rightmost throw at the target."]
 [Balls "U:456 T:126"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U456-huddle

@@ -69,7 +69,7 @@ async function systemPrompt() {
       "Rules:",
       "- Reply with ONLY the DBN play text. No code fences, no commentary, no explanation.",
       '- Start with [Play "..."], add [Balls "..."] when anyone starts loaded, then numbered beats.',
-      "- Prefer named formations (huddle, line, mid, deep, back) over coordinates.",
+      "- Prefer named formations (huddle, line, mid, half, deep, back) over coordinates.",
       "- Every beat gets a short {label} written the way a coach talks.",
       "- Keep it minimal: only the players the description mentions act.",
       "- If the description is ambiguous, pick the most conventional reading — do not ask questions.",

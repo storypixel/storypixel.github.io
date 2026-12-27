@@ -32,7 +32,7 @@
     return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
   }
   function playMeta(id) { return PLAY_CATALOG.find(function (item) { return item.id === id; }) || null; }
-  function exampleUrl(id) { return "examples/" + id + ".dbn?v=5023973e06"; }
+  function exampleUrl(id) { return "examples/" + id + ".dbn?v=f5e7c1b4ec"; }
 
   function smartQuotedCall(value) {
     var text = String(value || "").trim();

@@ -23,7 +23,7 @@ turn the human's description into valid DBN and hand back links.
 3. **Write the play in DBN.** Ground rules:
    - Start with `[Play "Name"]`; add `[Balls "U:45 T:246"]` when anyone starts loaded.
    - Numbered beats; every beat gets a short `{label}` written the way a coach talks.
-   - Prefer named formations (`huddle`, `line`, `mid`, `deep`, `back`) over coordinates.
+   - Prefer named formations (`huddle`, `line`, `mid`, `half`, `deep`, `back`) over coordinates.
    - Only the players the human mentions act; everyone else stays put.
    - If the description is ambiguous, pick the most conventional reading — don't interrogate the human.
 

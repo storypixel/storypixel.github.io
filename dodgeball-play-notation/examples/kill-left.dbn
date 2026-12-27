@@ -1,7 +1,7 @@
 [Play "Kill Left"]
 [Badge "left kill"]
 [Call "Kill left 2, 2"]
-[Desc "The four ball-holders parley tightly in the middle, fan to the front line, then make two pump fakes in unison. The two left-side holders fire at the specified target — here their 2."]
+[Desc "The call gives the target, then the pump fakes: 2, 2 means the 2nd from the left, two fakes. All four ball-holders parley and take the line. They fake twice together to freeze the defense, then the two left holders throw at the target."]
 [Balls "U:3456 T:37"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U3456-huddle

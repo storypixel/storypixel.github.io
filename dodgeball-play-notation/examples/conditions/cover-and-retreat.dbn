@@ -15,4 +15,4 @@
 1. {Loaded players take the line} :1 U2346-line
 2. {Two throw; two hold as cover} :1 U2@T5% U4@T5% U36?
 3. {Throwers fall back under cover} :1 U24-back U36?
-4. {Cover players retreat with their balls} :1 U36-back
+4. {Cover players fall back with their balls} :1 U36-back

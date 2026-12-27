@@ -1,7 +1,7 @@
 [Play "Kill Right"]
 [Badge "right kill"]
 [Call "Kill right 7, 2"]
-[Desc "The mirror of Kill Left: the four ball-holders parley tightly in the middle, fan to the front line, then make two pump fakes in unison. The two right-side holders fire at the specified target — here their 7."]
+[Desc "Kill Left from the other side. 7, 2 means the 7th from the left, two fakes. All four ball-holders parley and take the line. They fake twice together to freeze the defense, then the two right holders throw at the target."]
 [Balls "U:3456 T:26"]
 
 1. {Step 1 — ball-holders parley tightly in the middle} :0.8  U3456-huddle

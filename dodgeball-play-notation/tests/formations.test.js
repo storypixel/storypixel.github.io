@@ -190,7 +190,7 @@ assert.deepStrictEqual(
 );
 
 // regress-and-pursue: on any beat where their attackers fall back while our
-// counters advance, the counters stop at deep (halfway) — never at the line.
+// counters advance, the counters stop at half (halfway) — never at the line.
 for (const id of ["home", "away", "mirror", "middle"]) {
   const play = JSON.parse(
     JSON.stringify(
@@ -246,7 +246,7 @@ assert.deepStrictEqual(
 assert.deepStrictEqual(
   mirror.steps[2].moves.filter((m) => m.team === "us").map((m) => m.n),
   [1, 4, 7],
-  "all three mirror holders step to the line",
+  "all three mirror holders step up",
 );
 assert.deepStrictEqual(
   mirror.steps[2].moves.filter((m) => m.team === "them").map((m) => m.n),
@@ -271,17 +271,23 @@ assert.deepStrictEqual(
 );
 assert.match(
   mirror.desc,
-  /left answers left, middle answers middle, and right answers right/,
+  /left answers left, middle answers middle, right answers right/,
   "mirror explains role-for-role matching instead of nearest-player matching",
 );
 assert.match(
   mirror.desc,
-  /one-ball attack.*first thrower/,
-  "mirror defaults to answering the first thrower in a one-ball attack",
+  /They throw one ball.*whoever matches the thrower's spot throws back/,
+  "mirror answers the thrower in a one-ball attack",
 );
 assert.match(
   mirror.desc,
-  /multi-ball volley is a reset/,
+  /step up about halfway/,
+  "mirror's words match its move: halfway, not to the line",
+);
+assert.doesNotMatch(mirror.desc, /to the line/, "mirror never says our holders reach the line");
+assert.match(
+  mirror.desc,
+  /If they throw several at once, reset/,
   "mirror does not imply that three defensive holders answer a volley",
 );
 
@@ -300,7 +306,7 @@ assert.deepStrictEqual(
 assert.deepStrictEqual(
   away.steps[2].moves.filter((m) => m.team === "us").map((m) => m.n),
   [4, 5, 6],
-  "our away holders press the line together",
+  "our away holders press up together",
 );
 assert.deepStrictEqual(
   away.steps[2].moves.filter((m) => m.team === "them").map((m) => m.n),
@@ -337,5 +343,28 @@ assert.ok(
     home.map((m) => Number(m.to[0].toFixed(6))).join() === rushX.join(),
   "rushers regress straight back where they came from",
 );
+
+// `half` is `deep` reached from the other side: same spot, same spread
+const half = ctx.DBN.parse('[Play "h"]\n1. U456-half\n').steps[0];
+const deep = ctx.DBN.parse('[Play "d"]\n1. U456-deep\n').steps[0];
+assert.deepStrictEqual(JSON.stringify(half.moves), JSON.stringify(deep.moves), "half and deep share one formation");
+assert.strictEqual(half.summary, "to halfway", "half captions as stepping to halfway");
+
+// calls like "Kill left 2, 2": target first, then the number of pump fakes
+for (const file of fs.readdirSync(path.join(root, "examples")).filter((f) => f.endsWith(".dbn"))) {
+  const play = ctx.DBN.parse(fs.readFileSync(path.join(root, "examples", file), "utf8"));
+  const said = /(\d+), (\d+)/.exec(play.call || "");
+  if (!said) continue;
+  const targets = play.steps.flatMap((s) => s.throws || []).map((t) => t.to.n);
+  const fakes = Math.max(...play.steps.flatMap((s) => s.fakes || []).map((f) => f.reps || 1));
+  assert.ok(targets.length && targets.every((n) => n === Number(said[1])), file + ": the call's first number is the target");
+  assert.strictEqual(fakes, Number(said[2]), file + ": the call's second number is the pump fakes");
+}
+
+// every word and symbol the plays use is in the rules an AI is given
+const spec = fs.readFileSync(path.join(root, "NOTATION.md"), "utf8");
+for (const word of ["huddle", "line", "mid", "half", "deep", "back"])
+  assert.ok(spec.includes('"' + word + '"'), "the grammar lists " + word);
+assert.ok(spec.includes("`U3?2`") && spec.includes('fake      := "?" [ COUNT ]'), "the rules explain repeated pump fakes");
 
 console.log("✓ formation geometry and offensive/defensive choreography");

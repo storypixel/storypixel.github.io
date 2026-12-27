@@ -1,9 +1,9 @@
 [Play "Mirror"]
 [Badge "3-ball defense"]
 [Call "Mirror"]
-[Desc "Our three ball-holders are spread across left, middle, and right on defense. Mirror is called against a one-ball attack: the first thrower triggers one matching defender, not the nearest player. The roles stay matched: left answers left, middle answers middle, and right answers right. Only their loaded attackers come forward; teammates without balls stay back. As our holders step to the line, their attackers fall back and only the matching holder fires. A multi-ball volley is a reset, not three mirror throws. Unlike Home and Away, no thrower is called — position decides."]
+[Desc "We hold three balls: left, middle and right. They throw one ball. As they fall back, our three holders step up about halfway, and whoever matches the thrower's spot throws back: left answers left, middle answers middle, right answers right. Everyone else holds. If they throw several at once, reset. No one is named in the call; position decides."]
 [Balls "U:147 T:246"]
 
 1. {Their loaded attackers take the line; middle shows} :1  T246-line T4?
 2. {Their middle throws} :0.9  T4@U4%
-3. {Their attackers fall back — we step up about halfway, middle answers middle} :1.1  T246-deep U147-deep U4@T4!
+3. {Their attackers fall back — we step up about halfway, middle answers middle} :1.1  T246-deep U147-half U4@T4!
